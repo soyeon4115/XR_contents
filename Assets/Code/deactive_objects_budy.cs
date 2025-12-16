@@ -1,0 +1,28 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class deactive_objects_budy : MonoBehaviour {
+
+    public GameObject[] obejcts;
+    public float Delay_time;
+
+	
+	void OnTriggerEnter(Collider col) {
+		if (col.tag == "Enemy") {
+
+            StartCoroutine(Wait());
+
+        }
+	}
+
+    IEnumerator Wait()
+    {
+        yield return new WaitForSeconds(Delay_time);
+        foreach (GameObject obj in obejcts)
+        {
+            obj.SetActive(false);
+        }
+    }
+}
